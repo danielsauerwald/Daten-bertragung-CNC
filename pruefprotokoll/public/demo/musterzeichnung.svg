@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1188 840" width="1188" height="840" font-family="Arial, Helvetica, sans-serif" fill="none" stroke="#111" stroke-width="1.2">
+  <!-- Musterzeichnung für den Demo-Modus. Frei erfundenes Teil, keine echte Kundenzeichnung. -->
+  <defs>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#111" stroke-width="0.8"/>
+    </pattern>
+    <marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,1.5 L10,5 L0,8.5 z" fill="#111" stroke="none"/>
+    </marker>
+    <radialGradient id="glare">
+      <stop offset="0" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="0.7" stop-color="#fff" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="smudge">
+      <stop offset="0" stop-color="#777" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#999" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="1188" height="840" fill="#fff" stroke="none"/>
+  <rect x="20" y="20" width="1148" height="800" stroke-width="1"/>
+  <rect x="40" y="40" width="1108" height="760" stroke-width="2"/>
+  <g fill="#111" stroke="none" font-size="12">
+    <text x="178" y="34">1</text><text x="316" y="34">2</text><text x="454" y="34">3</text><text x="592" y="34">4</text>
+    <text x="730" y="34">5</text><text x="868" y="34">6</text><text x="1006" y="34">7</text><text x="1144" y="34">8</text>
+    <text x="26" y="110">A</text><text x="26" y="236">B</text><text x="26" y="362">C</text><text x="26" y="488">D</text><text x="26" y="614">E</text><text x="26" y="740">F</text>
+  </g>
+
+  <!-- Abmaßtabelle -->
+  <g font-size="13" fill="#111" stroke="none">
+    <text x="64" y="76">Nennmaß</text><text x="150" y="76">Abmaß</text>
+    <text x="64" y="100">18 d11</text><text x="150" y="94">−0,050</text><text x="150" y="108">−0,160</text>
+    <text x="64" y="128">24 h11</text><text x="150" y="122">0</text><text x="150" y="136">−0,130</text>
+  </g>
+  <path d="M56 60 H226 V142 H56 Z M56 82 H226 M56 112 H226 M142 60 V142"/>
+
+  <!-- Schnitt A-A -->
+  <text x="240" y="98" font-size="18" fill="#111" stroke="none">Schnitt A-A (2:1)</text>
+  <path d="M210 200 L215 195 L230 195 L230 265 L245 265 L245 340 L250 340 L250 455 L180 455 L180 418 L196 408 L210 408 Z" fill="url(#hatch)"/>
+  <path d="M390 200 L385 195 L370 195 L370 265 L355 265 L355 340 L350 340 L350 455 L420 455 L420 418 L404 408 L390 408 Z" fill="url(#hatch)"/>
+  <path d="M258 340 V455 M342 340 V455" stroke-width="0.7"/>
+  <path d="M300 170 V500" stroke-dasharray="18 4 3 4" stroke-width="0.7"/>
+  <!-- Ø18 d11 -->
+  <path d="M210 195 V156 M390 195 V156" stroke-width="0.7"/>
+  <path d="M210 162 H390" marker-start="url(#a)" marker-end="url(#a)" stroke-width="0.8"/>
+  <text x="262" y="155" font-size="16" fill="#111" stroke="none">Ø18 d11</text>
+  <!-- Ø14 +0,1/0 -->
+  <path d="M230 195 V126 M370 195 V126" stroke-width="0.7"/>
+  <path d="M230 132 H370" marker-start="url(#a)" marker-end="url(#a)" stroke-width="0.8"/>
+  <text x="257" y="125" font-size="16" fill="#111" stroke="none">Ø14 <tspan font-size="12" dy="-5">+0,1</tspan><tspan font-size="12" dx="-25" dy="11">0</tspan></text>
+  <!-- Ø11 -->
+  <path d="M245 300 H355" marker-start="url(#a)" marker-end="url(#a)" stroke-width="0.8"/>
+  <text x="285" y="294" font-size="15" fill="#111" stroke="none">Ø11</text>
+  <!-- M10-LH 6G -->
+  <path d="M250 485 H350" marker-start="url(#a)" marker-end="url(#a)" stroke-width="0.8"/>
+  <path d="M250 455 V490 M350 455 V490" stroke-width="0.7"/>
+  <text x="262" y="478" font-size="15" fill="#111" stroke="none">M10-LH 6G</text>
+  <!-- Ø24 h11 -->
+  <path d="M180 455 V530 M420 455 V530" stroke-width="0.7"/>
+  <path d="M180 525 H420" marker-start="url(#a)" marker-end="url(#a)" stroke-width="0.8"/>
+  <text x="262" y="519" font-size="16" fill="#111" stroke="none">Ø24 h11</text>
+  <!-- 25,5 / 14 ±0,05 -->
+  <path d="M205 195 H120 M175 455 H120 M225 340 H150" stroke-width="0.7"/>
+  <path d="M128 195 V455" marker-start="url(#a)" marker-end="url(#a)" stroke-width="0.8"/>
+  <text transform="translate(122 345) rotate(-90)" font-size="16" fill="#111" stroke="none">25,5</text>
+  <path d="M158 195 V340" marker-start="url(#a)" marker-end="url(#a)" stroke-width="0.8"/>
+  <text transform="translate(152 300) rotate(-90)" font-size="16" fill="#111" stroke="none">14 ±0,05</text>
+  <!-- 6,5 / (6) / 4,7 -->
+  <path d="M395 195 H470 M375 265 H470 M355 340 H500 M425 400 H500 M425 408 H470 M425 455 H470" stroke-width="0.7"/>
+  <path d="M462 195 V265" marker-start="url(#a)" marker-end="url(#a)" stroke-width="0.8"/>
+  <text transform="translate(480 245) rotate(-90)" font-size="16" fill="#111" stroke="none">6,5</text>
+  <path d="M492 340 V400" marker-start="url(#a)" marker-end="url(#a)" stroke-width="0.8"/>
+  <text transform="translate(510 385) rotate(-90)" font-size="16" fill="#111" stroke="none">(6)</text>
+  <path d="M462 408 V455" marker-start="url(#a)" marker-end="url(#a)" stroke-width="0.8"/>
+  <text transform="translate(480 452) rotate(-90)" font-size="16" fill="#111" stroke="none">4,7 ±0,1</text>
+  <ellipse cx="474" cy="418" rx="14" ry="22" fill="url(#smudge)" stroke="none"/>
+  <!-- Winkel -->
+  <path d="M420 418 L470 389" stroke-width="0.7"/>
+  <path d="M440 418 A 22 22 0 0 0 437 406" marker-end="url(#a)" stroke-width="0.8"/>
+  <text x="438" y="384" font-size="15" fill="#111" stroke="none">30°</text>
+  <path d="M385 195 L410 170" stroke-width="0.7"/>
+  <path d="M396 176 A 30 30 0 0 1 410 185" stroke-width="0.8"/>
+  <text x="414" y="180" font-size="15" fill="#111" stroke="none">15° ±30′</text>
+  <!-- Form- und Lagetoleranzen -->
+  <g font-size="15" fill="#111" stroke="none">
+    <text x="545" y="548">↗</text><text x="570" y="548">0,05</text><text x="615" y="548">A</text>
+    <text x="545" y="586">⊥</text><text x="570" y="586">0,02</text><text x="615" y="586">A</text>
+  </g>
+  <path d="M538 530 H632 V556 H538 Z M562 530 V556 M608 530 V556"/>
+  <path d="M538 568 H632 V594 H538 Z M562 568 V594 M608 568 V594"/>
+  <path d="M538 543 H460 L420 470" stroke-width="0.7" marker-end="url(#a)"/>
+  <path d="M538 581 H430 L410 412" stroke-width="0.7" marker-end="url(#a)"/>
+  <path d="M290 560 H310 V580 H290 Z"/><text x="295" y="576" font-size="15" fill="#111" stroke="none">A</text>
+  <path d="M300 560 V540 M292 540 H308 L300 530 Z" fill="#111" stroke-width="0.8"/>
+
+  <!-- Ansicht Y -->
+  <text x="650" y="98" font-size="18" fill="#111" stroke="none">Ansicht Y</text>
+  <path d="M700 200 H780 V255 H700 Z M705 205 H775 M705 250 H775" stroke-width="1"/>
+  <path d="M700 255 H780 V408 H700 Z M740 255 V408"/>
+  <path d="M680 408 H800 V455 H680 Z"/>
+  <path d="M740 180 V480" stroke-dasharray="18 4 3 4" stroke-width="0.7"/>
+  <path d="M700 195 V156 M780 195 V156" stroke-width="0.7"/>
+  <path d="M700 162 H780" marker-start="url(#a)" marker-end="url(#a)" stroke-width="0.8"/>
+  <text x="694" y="152" font-size="15" fill="#111" stroke="none">M16x1,5 6g</text>
+  <path d="M695 200 H640 M695 395 H640" stroke-width="0.7"/>
+  <path d="M648 200 V395" marker-start="url(#a)" marker-end="url(#a)" stroke-width="0.8"/>
+  <text transform="translate(642 320) rotate(-90)" font-size="16" fill="#111" stroke="none">19,5</text>
+  <path d="M700 412 V520 M780 412 V520" stroke-width="0.7"/>
+  <path d="M700 512 H780" marker-start="url(#a)" marker-end="url(#a)" stroke-width="0.8"/>
+  <text x="706" y="505" font-size="15" fill="#111" stroke="none">SW16-0,1</text>
+
+  <!-- Detail Z -->
+  <text x="930" y="98" font-size="18" fill="#111" stroke="none">Detail Z (5:1)</text>
+  <circle cx="1010" cy="260" r="110" stroke-width="0.9"/>
+  <path d="M920 210 H1000 Q 1040 210 1040 250 V350" stroke-width="2"/>
+  <path d="M1040 250 L1080 205" stroke-width="0.7" marker-start="url(#a)"/>
+  <text x="1060" y="198" font-size="15" fill="#111" stroke="none">max. R0,4</text>
+  <path d="M940 300 H1040 M940 345 H1040" stroke-width="0.7"/>
+  <path d="M950 300 V345" marker-start="url(#a)" marker-end="url(#a)" stroke-width="0.8"/>
+  <text transform="translate(944 335) rotate(-90)" font-size="15" fill="#111" stroke="none">0,8</text>
+  <ellipse cx="944" cy="322" rx="26" ry="30" fill="url(#glare)" stroke="none"/>
+
+  <!-- Hinweise -->
+  <g font-size="15" fill="#111" stroke="none">
+    <text x="64" y="660">√ Ra 3,2</text>
+    <text x="64" y="690">Kanten ISO 13715 -0,3</text>
+    <text x="64" y="720">Oberfläche: galv. verzinkt Fe/Zn8/A</text>
+    <text x="64" y="750">Tolerierung ISO 8015</text>
+    <text x="64" y="785" font-size="11" fill="#666">Musterzeichnung – frei erfunden, nur für den Demo-Modus</text>
+  </g>
+
+  <!-- Schriftfeld -->
+  <path d="M650 620 H1148 M650 620 V800 M650 650 H1148 M650 690 H1148 M650 730 H1148 M650 765 H1148 M820 620 V800 M990 620 V765" stroke-width="1"/>
+  <g font-size="10" fill="#555" stroke="none">
+    <text x="656" y="632">Allgemeintoleranzen</text><text x="826" y="632">Werkstoff</text><text x="996" y="632">Maßstab</text>
+    <text x="656" y="662">Kunde</text><text x="996" y="662">Index</text>
+    <text x="656" y="702">Benennung</text><text x="996" y="702">Datum</text>
+    <text x="656" y="742">Zeichnungs-Nr.</text><text x="996" y="742">Blatt</text>
+    <text x="656" y="777">Ersteller</text>
+  </g>
+  <g font-size="15" fill="#111" stroke="none">
+    <text x="656" y="646">ISO 2768-mK</text><text x="826" y="646">1.0718 11SMnPb30</text><text x="996" y="646">2:1</text>
+    <text x="656" y="682">Musterkunde GmbH (Musterstadt)</text><text x="996" y="682">B</text>
+    <text x="656" y="722" font-size="17">Bundmutter mit Linksgewinde</text><text x="996" y="722">12.03.2026</text>
+    <text x="656" y="759" font-size="19">DEMO-4711</text><text x="996" y="759">1 / 1</text>
+    <text x="656" y="793">Konstruktion Muster</text>
+  </g>
+</svg>

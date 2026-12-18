@@ -349,6 +349,14 @@ Der Knopf **◀** oben in der Dateiliste blendet sie aus, dann hat der Editor me
 Mit dem Finger scrollt man im Editor auf der Spalte mit den Zeilennummern oder
 über die breiten Scrollbalken, in der Dateiliste direkt in der Liste.
 
+## Prüfprotokoll aus Zeichnungsfoto (Web-App)
+
+Im Ordner [`pruefprotokoll/`](pruefprotokoll/README.md) liegt eine eigenständige Web-App/PWA
+für PC und Smartphone. Sie macht aus einem Foto einer technischen Zeichnung ein druckbares
+Prüfprotokoll: Blatt entzerren, Schriftfeld und Maße per KI auslesen, Messmittel vorschlagen.
+Nicht lesbare Werte erscheinen als „Nicht erkannt“. Einrichtung und Bedienung stehen in der
+[README der App](pruefprotokoll/README.md).
+
 ## Für Entwickler
 
 ```

@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --color-ink: #1b2430;
+  --color-signal: #f59e0b;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-slate-100 text-slate-900 antialiased;
+  }
+  button,
+  select,
+  input[type="checkbox"],
+  input[type="radio"],
+  label[for] {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 1px;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-10 items-center justify-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 text-sm font-medium text-slate-800 shadow-xs transition-colors hover:bg-slate-50 active:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply border-ink bg-ink text-white hover:bg-slate-800 active:bg-slate-900;
+  }
+  .btn-signal {
+    @apply border-amber-500 bg-amber-400 text-slate-900 hover:bg-amber-300 active:bg-amber-500;
+  }
+  .btn-ghost {
+    @apply border-transparent bg-transparent shadow-none hover:bg-slate-200/70;
+  }
+  .btn-danger {
+    @apply border-red-200 text-red-700 hover:bg-red-50;
+  }
+  .input {
+    @apply min-h-10 w-full rounded-md border border-slate-300 bg-white px-2.5 text-[15px] text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 focus:outline-none;
+  }
+  .label {
+    @apply mb-1 block truncate text-xs font-semibold tracking-wide text-slate-500 uppercase;
+  }
+  /* „Nicht erkannt“: dezent orange, sofort überschreibbar */
+  .unrecognized {
+    @apply border-orange-400 bg-orange-50 font-medium text-orange-800 italic;
+  }
+  .chip {
+    @apply inline-flex min-h-8 items-center gap-1 rounded-full border border-slate-300 bg-white px-3 text-xs font-medium text-slate-700 hover:bg-slate-50;
+  }
+  .chip-active {
+    @apply border-ink bg-ink text-white hover:bg-slate-800;
+  }
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+  }
+}
+
+@keyframes scan {
+  0% {
+    top: 0%;
+  }
+  50% {
+    top: 100%;
+  }
+  100% {
+    top: 0%;
+  }
+}
+.scanline {
+  animation: scan 2.4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scanline {
+    animation: none;
+    top: 50%;
+  }
+}
+
+@layer components {
+/* Prüfmerkmal-Zeile: Handy als Karte, ab Tablet als Tabellenzeile */
+.item-grid {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "pos view act"
+    "feat feat feat"
+    "inst inst inst"
+    "val val val";
+}
+@media (min-width: 768px) {
+  .item-grid {
+    gap: 0.625rem;
+    grid-template-columns: 2.25rem 7rem minmax(0, 1fr) 14rem 8.5rem 4.75rem;
+    grid-template-areas: "pos view feat inst val act";
+    align-items: start;
+  }
+}
+@media (min-width: 1280px) {
+  .item-grid {
+    grid-template-columns: 2.5rem 8rem minmax(0, 1fr) 17rem 9.5rem 4.75rem;
+  }
+}
+.ga-pos { grid-area: pos; }
+.ga-view { grid-area: view; }
+.ga-feat { grid-area: feat; }
+.ga-inst { grid-area: inst; }
+.ga-val { grid-area: val; }
+.ga-act { grid-area: act; }
+}
