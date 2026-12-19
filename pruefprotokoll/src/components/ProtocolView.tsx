@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { download, fileBaseName, toCsv, toJson } from "@/lib/export";
 import { activeItems, createItem, deriveItem, removedItems, type ProtocolAction } from "@/lib/protocol";
 import type { Instrument, InspectionItem, InspectionProtocol } from "@/lib/types";
@@ -25,8 +25,30 @@ export function ProtocolView({ protocol, dispatch, instruments, drawingUrl, onAd
   const [tab, setTab] = useState<"items" | "deleted">("items");
   const [onlyUnrecognized, setOnlyUnrecognized] = useState(false);
   const [printOpen, setPrintOpen] = useState(false);
+  const [pdfBusy, setPdfBusy] = useState(false);
   const [imageOpen, setImageOpen] = useState(false);
   const [printOptions, setPrintOptions] = useState<PrintOptions>({ orientation: "portrait", attachDrawing: false, includeActuals: true });
+
+  // PDF-Code im Hintergrund vorladen, damit „Als PDF teilen“ auch ohne Netz sofort geht
+  useEffect(() => {
+    const t = setTimeout(() => void import("@/lib/pdf").then((m) => m.warmPdf()).catch(() => {}), 1500);
+    return () => clearTimeout(t);
+  }, []);
+
+  const sharePdfFile = async () => {
+    setPdfBusy(true);
+    try {
+      const { buildPdf, sharePdf, pdfFileName } = await import("@/lib/pdf");
+      const blob = await buildPdf(protocol, instruments, printOptions, drawingUrl);
+      const result = await sharePdf(blob, pdfFileName(protocol), "Prüfprotokoll");
+      if (result === "downloaded") onToast({ message: "PDF gespeichert (Ordner „Downloads“).", tone: "info" });
+      if (result !== "cancelled") setPrintOpen(false);
+    } catch (e) {
+      onToast({ message: `PDF konnte nicht erstellt werden: ${(e as Error).message}`, tone: "error" });
+    } finally {
+      setPdfBusy(false);
+    }
+  };
 
   const active = activeItems(protocol);
   const removed = removedItems(protocol);
@@ -254,6 +276,9 @@ export function ProtocolView({ protocol, dispatch, instruments, drawingUrl, onAd
             <button type="button" className="btn" onClick={() => setPrintOpen(false)}>
               Abbrechen
             </button>
+            <button type="button" className="btn" disabled={pdfBusy} onClick={sharePdfFile}>
+              {pdfBusy ? "PDF wird erstellt …" : "📤 Als PDF teilen"}
+            </button>
             <button
               type="button"
               className="btn btn-primary"
@@ -302,6 +327,11 @@ export function ProtocolView({ protocol, dispatch, instruments, drawingUrl, onAd
             />
             Zeichnung als Anlage auf eigener Seite
           </label>
+          <p className="rounded bg-slate-100 px-2.5 py-2 text-slate-600">
+            <b>Am Handy:</b> „Jetzt drucken“ zeigt die Druckauswahl des Geräts (WLAN-Drucker per AirPrint bzw.
+            Android-Druckdienst). „Als PDF teilen“ öffnet das Teilen-Menü, dort den Drucker oder die App des
+            Druckerherstellers wählen (auch für Bluetooth-Drucker), oder das PDF per Mail/Messenger senden.
+          </p>
           <p className="text-slate-500">
             {active.length} Prüfmerkmale. Gelöschte Zeilen werden nicht gedruckt. „Nicht erkannt“ erscheint als leeres
             Feld zum handschriftlichen Ausfüllen.

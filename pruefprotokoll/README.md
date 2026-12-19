@@ -86,11 +86,56 @@ gelegentlich. In den Einstellungen holt „Liste laden“ die aktuell verfügbar
 - `npm run build && npm start`: Produktionsserver (Port 3000, `PORT=…` zum Ändern).
 - Für Kamera, Service Worker und „Installieren“ braucht der Browser **HTTPS** (Ausnahme: `localhost`).
   Im Werksnetz also hinter einem Reverse-Proxy mit Zertifikat betreiben oder bei einem Hoster wie
-  Vercel deployen. Bei einer öffentlich erreichbaren Adresse unbedingt `APP_ACCESS_TOKEN` setzen.
+  Vercel deployen. Am einfachsten ist GitHub Pages, siehe „Am Handy nutzen“. Bei einer öffentlich erreichbaren Adresse unbedingt `APP_ACCESS_TOKEN` setzen.
 - Installation: in Chrome/Edge über die Taste **„Installieren“** in der Kopfzeile, auf dem iPhone über
   Safari → Teilen → „Zum Home-Bildschirm“.
 - Der Service Worker (`public/sw.js`) ist nur im Produktionsbetrieb aktiv. Die Oberfläche läuft dann
   auch offline. Für die KI-Auswertung braucht man Netz, der Demo-Modus geht auch ohne.
+
+## Am Handy nutzen (Android und iPhone)
+
+Es gibt **eine App für beide Systeme**: die Web-App wird einmal im Internet bereitgestellt und dann
+auf dem Handy zum Startbildschirm hinzugefügt. Sie startet danach im Vollbild mit eigenem Symbol,
+nutzt die Kamera und funktioniert auch offline (nur die KI-Auswertung braucht Netz). Eine App aus
+dem App Store oder Play Store ist dafür nicht nötig.
+
+**1. Einmal bereitstellen (GitHub Pages, kostenlos, HTTPS):**
+1. Den Branch mit der App in den Standard-Branch des Repos übernehmen (Merge).
+2. GitHub → *Settings* → *Pages* → *Source*: **GitHub Actions**.
+3. *Actions* → *Prüfprotokoll-App veröffentlichen* → *Run workflow*. Nach etwa 2 Minuten steht die App unter
+   `https://danielsauerwald.github.io/Daten-bertragung-CNC/`.
+
+Wer das lieber nicht öffentlich im Netz haben möchte: `Pruefprotokoll-Web.zip` (siehe Download) auf einen
+eigenen Webserver mit HTTPS legen, oder `npm run build && npm start` hinter einem HTTPS-Proxy betreiben.
+Auf der Seite stehen nur das Programm, keine Zeichnungen oder Protokolle. Alle Daten bleiben auf dem Handy.
+
+**2. Auf dem Handy installieren:**
+- **Android (Chrome):** Adresse öffnen → Menü ⋮ → *App installieren* (oder *Zum Startbildschirm hinzufügen*),
+  oder die Taste „Installieren“ oben in der App.
+- **iPhone/iPad (Safari, nicht Chrome):** Adresse öffnen → Teilen-Symbol □↑ → *Zum Home-Bildschirm*.
+
+**3. Gemini-Schlüssel eintragen:** In der App unter ⚙ Einstellungen den eigenen Schlüssel einfügen
+(einmal je Gerät, er bleibt nur auf dem Handy). Tipp: Schlüssel am PC kopieren und per Notizen-App oder
+Messenger ans Handy schicken. Ohne Schlüssel läuft der Demo-Modus.
+
+## Drucken vom Handy (WLAN und Bluetooth)
+
+Im Protokoll auf **🖨 Drucken** tippen. Dort gibt es zwei Wege:
+
+| Weg | Wann | So geht es |
+| --- | --- | --- |
+| **🖨 Jetzt drucken** | WLAN-Drucker im selben Netz | iPhone: Druckeroptionen von AirPrint → Drucker wählen. Android: Druckdienst des Systems (Standard „Standard-Druckdienst“ oder das Plug-in des Herstellers) → Drucker wählen |
+| **📤 Als PDF teilen** | Bluetooth-Drucker, Hersteller-App, Mail, Messenger | Es öffnet sich das Teilen-Menü des Handys. Dort die App des Druckers wählen (z. B. von HP, Brother, Epson, Canon) oder das PDF per Mail/WhatsApp an den PC schicken |
+
+- **WLAN:** Handy und Drucker müssen im selben WLAN sein. Fast alle Drucker ab etwa 2015 unterstützen AirPrint
+  (iPhone) und Mopria bzw. den Android-Standarddruckdienst. Android installiert das Hersteller-Plug-in meist
+  automatisch (*Einstellungen → Verbindungen → Weitere Verbindungseinstellungen → Drucken*).
+- **Bluetooth:** Webseiten dürfen aus Sicherheitsgründen nicht direkt auf Bluetooth-Drucker zugreifen. Deshalb
+  den Weg über **PDF teilen** und die App des Druckerherstellers nehmen. Reine Bluetooth-Drucker ohne
+  WLAN haben dafür fast immer eine eigene App, die PDFs aus dem Teilen-Menü annimmt.
+- Das PDF hat dieselben Optionen wie der Ausdruck (A4 hoch/quer, Istwerte mitdrucken, Zeichnung als Anlage) und
+  wird auf dem Handy erzeugt, ohne Netz.
+- Am PC speichert „Als PDF teilen“ die Datei im Ordner „Downloads“.
 
 ## Desktop-Version (Windows-EXE)
 
@@ -108,8 +153,7 @@ schließt sie. Ein zweiter Doppelklick öffnet nur wieder den Browser.
   `/api` gibt es in der Desktop-Version nicht.
 - Die EXE ist nicht signiert. Meldet Windows „Der Computer wurde durch Windows geschützt“:
   „Weitere Informationen“ → „Trotzdem ausführen“.
-- Am Smartphone hilft die EXE nicht. Dafür die Web-Dateien auf einem HTTPS-Webserver bereitstellen
-  (siehe oben).
+- Am Smartphone hilft die EXE nicht, siehe „Am Handy nutzen“.
 
 Selbst bauen (Windows, Python 3.8+ mit PyInstaller):
 
@@ -185,6 +229,8 @@ src/
     conformity.ts      Istwert → i.O./n.i.O.
     image/             Laden (EXIF), Blatterkennung, Entzerrung, Kontrast
     vision/            Prompt, Schema, Gemini, Demo, Normalisierung
+    pdf.ts             PDF-Erzeugung (jsPDF) und Teilen-Menü
+    basePath.ts        Unterverzeichnis beim Hosting (GitHub Pages)
     export.ts          CSV (Excel, Semikolon) und JSON
     storage.ts         Einstellungen, Verlauf, eigene Messmittel (localStorage)
 public/                Icons, Service Worker, Musterzeichnung (frei erfunden)

@@ -7,7 +7,11 @@ import type { NextConfig } from "next";
  */
 const staticExport = process.env.STATIC_EXPORT === "1";
 
+/** Unterverzeichnis beim Hosting, z. B. "/Daten-bertragung-CNC" auf GitHub Pages (nur statischer Export). */
+const basePath = staticExport ? process.env.NEXT_PUBLIC_BASE_PATH || "" : "";
+
 const nextConfig: NextConfig = {
+  ...(basePath ? { basePath } : {}),
   ...(staticExport ? { output: "export" as const } : {}),
   // Cache Components wird von output: "export" (noch) nicht unterstützt; die Seite rendert
   // ohnehin rein im Browser, daher ändert das am Verhalten nichts.

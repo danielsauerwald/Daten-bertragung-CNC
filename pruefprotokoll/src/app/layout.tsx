@@ -1,15 +1,16 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { assetUrl } from "@/lib/basePath";
 
 export const metadata: Metadata = {
   title: "Prüfprotokoll aus Zeichnung",
   description: "Fotos technischer Zeichnungen per KI in ein druckbares Prüfprotokoll umwandeln.",
   applicationName: "Prüfprotokoll",
-  manifest: "/manifest.webmanifest",
+  manifest: assetUrl("/manifest.webmanifest"),
   appleWebApp: { capable: true, title: "Prüfprotokoll", statusBarStyle: "black-translucent" },
   icons: {
-    icon: [{ url: "/icons/icon.svg", type: "image/svg+xml" }, { url: "/icons/icon-192.png", sizes: "192x192" }],
-    apple: "/icons/apple-touch-icon.png",
+    icon: [{ url: assetUrl("/icons/icon.svg"), type: "image/svg+xml" }, { url: assetUrl("/icons/icon-192.png"), sizes: "192x192" }],
+    apple: assetUrl("/icons/apple-touch-icon.png"),
   },
   formatDetection: { telephone: false },
 };

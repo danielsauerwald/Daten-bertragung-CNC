@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { assetUrl } from "@/lib/basePath";
 
 interface BeforeInstallPromptEvent extends Event {
   prompt(): Promise<void>;
@@ -13,7 +14,7 @@ export function usePwa() {
 
   useEffect(() => {
     if (process.env.NODE_ENV === "production" && "serviceWorker" in navigator) {
-      navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(() => {
+      navigator.serviceWorker.register(assetUrl("/sw.js"), { scope: assetUrl("/") }).catch(() => {
         /* ohne HTTPS nicht möglich – App funktioniert trotzdem */
       });
     }

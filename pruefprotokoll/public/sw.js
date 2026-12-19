@@ -1,8 +1,11 @@
 /* Service Worker: App offline startbar machen. KI-Anfragen (/api, Google) laufen nie über den Cache. */
-const VERSION = "v1";
+const VERSION = "v2";
+// Unterverzeichnis, in dem die App liegt (leer bei eigener Domain, sonst z. B. "/Daten-bertragung-CNC")
+const BASE = new URL(self.registration.scope).pathname.replace(/\/$/, "");
+const ROOT = BASE + "/";
 const SHELL = `pp-shell-${VERSION}`;
 const STATIC = `pp-static-${VERSION}`;
-const PRECACHE = ["/", "/manifest.webmanifest", "/icons/icon.svg", "/icons/icon-192.png", "/demo/musterzeichnung.svg"];
+const PRECACHE = ["", "/manifest.webmanifest", "/icons/icon.svg", "/icons/icon-192.png", "/demo/musterzeichnung.svg", "/fonts/DejaVuSans.ttf", "/fonts/DejaVuSans-Bold.ttf"].map((p) => (p === "" ? ROOT : BASE + p));
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -26,10 +29,10 @@ async function networkFirst(request) {
   const cache = await caches.open(SHELL);
   try {
     const res = await fetch(request);
-    if (res.ok) cache.put(request.mode === "navigate" ? "/" : request, res.clone());
+    if (res.ok) cache.put(request.mode === "navigate" ? ROOT : request, res.clone());
     return res;
   } catch {
-    return (await cache.match(request)) || (await cache.match("/")) || Response.error();
+    return (await cache.match(request)) || (await cache.match(ROOT)) || Response.error();
   }
 }
 
@@ -59,9 +62,10 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.startsWith("/api/")) return;
+  const path = url.pathname.startsWith(BASE) ? url.pathname.slice(BASE.length) : url.pathname;
+  if (path.startsWith("/api/")) return;
   if (request.mode === "navigate") return event.respondWith(networkFirst(request));
-  if (url.pathname.startsWith("/_next/static/")) return event.respondWith(cacheFirst(request));
-  if (url.pathname.startsWith("/_next/")) return;
+  if (path.startsWith("/_next/static/")) return event.respondWith(cacheFirst(request));
+  if (path.startsWith("/_next/")) return;
   event.respondWith(staleWhileRevalidate(request));
 });

@@ -5,9 +5,10 @@
  */
 
 import { NICHT_ERKANNT } from "../types";
+import { assetUrl } from "../basePath";
 import type { VisionFeature, VisionProvider, VisionResult } from "./types";
 
-export const DEMO_IMAGE_URL = "/demo/musterzeichnung.svg";
+export const DEMO_IMAGE_URL = assetUrl("/demo/musterzeichnung.svg");
 
 const f = (
   view: string,

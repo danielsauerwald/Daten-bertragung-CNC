@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
+import { assetUrl } from "@/lib/basePath";
 import { usePwa } from "@/hooks/usePwa";
 import { canvasToBlob, loadImageFile, loadImageUrl, thumbnailDataUrl } from "@/lib/image/load";
 import { customInstrumentId, STANDARD_INSTRUMENTS } from "@/lib/instruments";
@@ -204,7 +205,7 @@ export function App() {
         <div className="mx-auto flex h-[52px] max-w-7xl items-center gap-2 px-3">
           <div className="flex items-center gap-2 font-bold tracking-tight">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/icons/icon.svg" alt="" className="h-7 w-7" />
+            <img src={assetUrl("/icons/icon.svg")} alt="" className="h-7 w-7" />
             <span className="hidden sm:inline">Prüfprotokoll</span>
           </div>
           <nav className="ml-2 flex min-w-0 items-center gap-0.5 overflow-x-auto text-xs sm:ml-4 sm:text-sm" aria-label="Schritte">
