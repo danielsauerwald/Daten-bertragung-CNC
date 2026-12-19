@@ -11,6 +11,9 @@ on:
     paths:
       - "pruefprotokoll/**"
       - ".github/workflows/pruefprotokoll.yml"
+  # Release über GitHub anlegen (Tag pruefprotokoll-v…) → EXE und ZIPs werden angehängt
+  release:
+    types: [published]
   workflow_dispatch:
 
 permissions:
