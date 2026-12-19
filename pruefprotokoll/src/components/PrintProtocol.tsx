@@ -14,6 +14,8 @@ export interface PrintOptions {
   orientation: "portrait" | "landscape";
   attachDrawing: boolean;
   includeActuals: boolean;
+  /** kleine Zeichnungsansicht neben dem Kopf (Standard: aus) */
+  showThumbnail?: boolean;
 }
 
 interface Props {
@@ -92,7 +94,7 @@ export function PrintProtocol({ protocol, instruments, options, drawingUrl }: Pr
             </tbody>
           </table>
         </div>
-        {protocol.thumbnail && (
+        {options.showThumbnail && protocol.thumbnail && (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={protocol.thumbnail}

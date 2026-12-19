@@ -120,7 +120,7 @@ export async function buildPdf(
   ];
 
   let thumb: { data: string; w: number; h: number } | null = null;
-  if (protocol.thumbnail) {
+  if (options.showThumbnail && protocol.thumbnail) {
     try {
       thumb = await toJpegDataUrl(protocol.thumbnail, 600);
     } catch {

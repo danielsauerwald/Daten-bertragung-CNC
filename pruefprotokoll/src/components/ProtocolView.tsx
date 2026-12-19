@@ -27,7 +27,7 @@ export function ProtocolView({ protocol, dispatch, instruments, drawingUrl, onAd
   const [printOpen, setPrintOpen] = useState(false);
   const [pdfBusy, setPdfBusy] = useState(false);
   const [imageOpen, setImageOpen] = useState(false);
-  const [printOptions, setPrintOptions] = useState<PrintOptions>({ orientation: "portrait", attachDrawing: false, includeActuals: true });
+  const [printOptions, setPrintOptions] = useState<PrintOptions>({ orientation: "portrait", attachDrawing: false, includeActuals: true, showThumbnail: false });
 
   // PDF-Code im Hintergrund vorladen, damit „Als PDF teilen“ auch ohne Netz sofort geht
   useEffect(() => {
@@ -316,6 +316,16 @@ export function ProtocolView({ protocol, dispatch, instruments, drawingUrl, onAd
               onChange={(e) => setPrintOptions((p) => ({ ...p, includeActuals: e.target.checked }))}
             />
             Bereits eingetragene Istwerte mitdrucken (sonst leere Felder zum Ausfüllen)
+          </label>
+          <label className="flex items-center gap-2">
+            <input
+              type="checkbox"
+              className="h-5 w-5"
+              checked={!!printOptions.showThumbnail}
+              disabled={!protocol.thumbnail}
+              onChange={(e) => setPrintOptions((p) => ({ ...p, showThumbnail: e.target.checked }))}
+            />
+            Kleine Zeichnungsansicht im Kopf (Standard: aus)
           </label>
           <label className="flex items-center gap-2">
             <input

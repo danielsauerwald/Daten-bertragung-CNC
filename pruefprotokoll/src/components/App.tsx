@@ -162,7 +162,7 @@ export function App() {
   };
 
   const onAnalyze = (canvas: HTMLCanvasElement) => {
-    const previewUrl = thumbnailDataUrl(canvas, 1000, 0.75);
+    const previewUrl = thumbnailDataUrl(canvas, 360, 0.5); // klein halten: nur Verlauf/Kopf, spart Speicher
     setProcessed({ canvas, previewUrl });
     setDrawingUrl(thumbnailDataUrl(canvas, 2200, 0.85));
     runAnalysis(canvas, previewUrl);

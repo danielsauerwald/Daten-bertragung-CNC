@@ -64,17 +64,8 @@ export function ProtocolHeaderForm({ header, thumbnail, onChange, onShowImage }:
           </div>
         </div>
         {thumbnail && (
-          <button
-            type="button"
-            onClick={onShowImage}
-            className="group relative shrink-0 self-start overflow-hidden rounded-lg border border-slate-300 bg-slate-50 md:w-64"
-            title="Zeichnung groß anzeigen"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={thumbnail} alt="Zeichnung (Miniatur)" className="block max-h-56 w-full object-contain" />
-            <span className="absolute right-1.5 bottom-1.5 rounded bg-ink/80 px-2 py-0.5 text-xs text-white group-hover:bg-ink">
-              🔍 Vergrößern
-            </span>
+          <button type="button" onClick={onShowImage} className="btn shrink-0 self-start">
+            🔍 Zeichnung ansehen
           </button>
         )}
       </div>

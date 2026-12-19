@@ -103,7 +103,7 @@ dem App Store oder Play Store ist dafür nicht nötig.
 1. Den Branch mit der App in den Standard-Branch des Repos übernehmen (Merge).
 2. GitHub → *Settings* → *Pages* → *Source*: **GitHub Actions**.
 3. *Actions* → *Prüfprotokoll-App veröffentlichen* → *Run workflow*. Nach etwa 2 Minuten steht die App unter
-   `https://danielsauerwald.github.io/Daten-bertragung-CNC/`.
+   `https://danielsauerwald.github.io/Daten-bertragung-CNC/pruefprotokoll/`.
 
 Wer das lieber nicht öffentlich im Netz haben möchte: `Pruefprotokoll-Web.zip` (siehe Download) auf einen
 eigenen Webserver mit HTTPS legen, oder `npm run build && npm start` hinter einem HTTPS-Proxy betreiben.

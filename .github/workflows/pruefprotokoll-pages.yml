@@ -1,7 +1,7 @@
 name: Prüfprotokoll-App veröffentlichen (Handy, HTTPS)
 
 # Veröffentlicht die Web-App auf GitHub Pages:
-#   https://<benutzer>.github.io/<repo>/   → am Smartphone öffnen und zum Startbildschirm hinzufügen
+#   https://<benutzer>.github.io/<repo>/pruefprotokoll/   → am Smartphone öffnen und zum Startbildschirm hinzufügen
 # Einmalig nötig: Repo → Settings → Pages → Source: „GitHub Actions“.
 # Läuft bei Änderungen am Standard-Branch und von Hand (Actions → Run workflow).
 
@@ -35,13 +35,19 @@ jobs:
       - name: Bauen
         working-directory: pruefprotokoll
         env:
-          NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
+          NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}/pruefprotokoll
         run: |
           npm ci
           npm run build:static
+      - name: Seite zusammenstellen (App unter /pruefprotokoll/, Weiterleitung auf der Hauptadresse)
+        run: |
+          mkdir -p site
+          cp -r pruefprotokoll/out site/pruefprotokoll
+          printf '%s\n' '<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prüfprotokoll</title><meta http-equiv="refresh" content="0; url=pruefprotokoll/"><p><a href="pruefprotokoll/">Zur Prüfprotokoll-App</a></p></html>' > site/index.html
+          touch site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: pruefprotokoll/out
+          path: site
 
   deploy:
     name: Veröffentlichen
