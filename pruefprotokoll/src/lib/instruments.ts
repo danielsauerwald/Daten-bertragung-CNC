@@ -17,7 +17,8 @@ export const STANDARD_INSTRUMENTS: Instrument[] = [
   { id: "innenmessschraube", name: "Innenmessschraube", group: "Bohrung/Innen" },
   { id: "innen_2punkt", name: "2-Punkt-Innenmessgerät (Feinzeiger)", group: "Bohrung/Innen" },
   { id: "innen_3punkt", name: "3-Punkt-Innenmessgerät", group: "Bohrung/Innen" },
-  { id: "grenzlehrdorn", name: "Grenzlehrdorn", group: "Bohrung/Innen" },
+  { id: "innenmessuhr", name: "Innenmessuhr", group: "Bohrung/Innen" },
+  { id: "grenzlehrdorn", name: "Lehrdorn (Grenzlehrdorn)", group: "Bohrung/Innen" },
   { id: "messstifte", name: "Messstifte / Lehrstifte", group: "Bohrung/Innen" },
 
   { id: "gewindelehrdorn", name: "Gewindelehrdorn", group: "Gewinde" },
@@ -35,12 +36,28 @@ export const STANDARD_INSTRUMENTS: Instrument[] = [
   { id: "radiuslehre", name: "Radiuslehre", group: "Winkel/Radius/Optik" },
   { id: "profilprojektor", name: "Profilprojektor / optisch", group: "Winkel/Radius/Optik" },
   { id: "messmikroskop", name: "Messmikroskop", group: "Winkel/Radius/Optik" },
+  { id: "keyence", name: "Keyence (Messsystem)", group: "Winkel/Radius/Optik" },
 
   { id: "rauheit", name: "Rauheitsmessgerät (Tastschnitt)", group: "Oberfläche/Sicht" },
   { id: "rauheit_vergleich", name: "Rauheitsvergleichsmuster", group: "Oberfläche/Sicht" },
   { id: "schichtdicke", name: "Schichtdickenmessgerät", group: "Oberfläche/Sicht" },
   { id: "sichtpruefung", name: "Sichtprüfung", group: "Oberfläche/Sicht" },
   { id: "vergleichsmuster", name: "Vergleichsmuster", group: "Oberfläche/Sicht" },
+];
+
+/**
+ * Diese Messmittel stehen in der Auswahl immer ganz oben (in dieser Reihenfolge),
+ * danach folgen die Gruppen. Reihenfolge hier ändern, um die Liste anzupassen.
+ */
+export const PRIORITY_INSTRUMENT_IDS = [
+  "messschieber",
+  "buegelmessschraube",
+  "messuhr_stativ",
+  "innenmessuhr",
+  "gewindelehrdorn",
+  "gewindelehrring",
+  "grenzlehrdorn",
+  "keyence",
 ];
 
 export const INSTRUMENT_GROUPS: Instrument["group"][] = [

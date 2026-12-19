@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { assetUrl } from "@/lib/basePath";
 import { usePwa } from "@/hooks/usePwa";
+import { useUpdateCheck } from "@/hooks/useUpdateCheck";
+import { UpdatePrompt } from "./UpdatePrompt";
 import { canvasToBlob, loadImageFile, loadImageUrl, thumbnailDataUrl } from "@/lib/image/load";
 import { customInstrumentId, STANDARD_INSTRUMENTS } from "@/lib/instruments";
 import { createItem, newProtocol, protocolFromVision, protocolReducer } from "@/lib/protocol";
@@ -65,6 +67,7 @@ export function App() {
   const [addInstrumentFor, setAddInstrumentFor] = useState<string | null>(null);
   const abortRef = useRef<AbortController | null>(null);
   const { install } = usePwa();
+  const { updateAvailable, applyUpdate, dismissUpdate } = useUpdateCheck();
 
   const instruments = useMemo(() => [...STANDARD_INSTRUMENTS, ...custom], [custom]);
   const provider = resolveProvider(settings, status);
@@ -366,6 +369,7 @@ export function App() {
         onCancel={() => setAddInstrumentFor(null)}
       />
 
+      {updateAvailable && <UpdatePrompt onUpdate={applyUpdate} onLater={dismissUpdate} />}
       <Toast toast={toast} onDismiss={dismissToast} />
     </div>
   );

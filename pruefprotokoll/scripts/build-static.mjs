@@ -4,6 +4,7 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, renameSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { stampVersion } from "./stamp-version.mjs";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -15,6 +16,7 @@ if (existsSync(parked)) {
   process.exit(1);
 }
 
+stampVersion();
 rmSync(join(root, "out"), { recursive: true, force: true });
 renameSync(api, parked);
 let status = 1;

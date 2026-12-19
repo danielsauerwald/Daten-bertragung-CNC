@@ -194,6 +194,19 @@ Mögliche Bedingungen: `types`, `gdt`, `internal`, `maxWidth`/`minWidth` (Tolera
 lässt sich jede Empfehlung überschreiben, ↺ stellt den Vorschlag wieder her. Die geltenden
 Regeln zeigt die App unter Einstellungen.
 
+### Reihenfolge der Messmittel – `src/lib/instruments.ts`
+
+Oben in der Auswahl steht die Gruppe „Häufig verwendet“ in der Reihenfolge von `PRIORITY_INSTRUMENT_IDS`:
+Messschieber, Bügelmessschraube, Messuhr, Innenmessuhr, Gewindelehrdorn, Gewindelehrring, Lehrdorn, Keyence.
+Danach folgen die übrigen Gruppen. Die Liste lässt sich dort ändern.
+
+### Update-Hinweis
+
+Liegt online eine neuere Version, blendet die App „Neue Version verfügbar“ ein (Prüfung beim Start,
+beim Zurückkehren in die App und alle 10 Minuten). „Jetzt aktualisieren“ lädt neu, Protokolle und
+Einstellungen bleiben erhalten. Technik: `scripts/stamp-version.mjs` schreibt bei jedem Build eine Kennung
+in `public/version.json`, `src/hooks/useUpdateCheck.ts` vergleicht sie mit der laufenden Version.
+
 ### Vision-Prompt – `src/lib/vision/prompt.ts`
 
 System-Prompt, Antwortschema (JSON-Schema für Gemini) und `PROMPT_VERSION`. Die Antwort wird in

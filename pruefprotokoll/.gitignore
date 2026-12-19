@@ -45,3 +45,6 @@ next-env.d.ts
 /dist
 *.spec
 __pycache__/
+
+# Build-Kennung (wird beim Build erzeugt)
+/public/version.json

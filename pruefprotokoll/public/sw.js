@@ -1,5 +1,5 @@
 /* Service Worker: App offline startbar machen. KI-Anfragen (/api, Google) laufen nie über den Cache. */
-const VERSION = "v2";
+const VERSION = "v3";
 // Unterverzeichnis, in dem die App liegt (leer bei eigener Domain, sonst z. B. "/Daten-bertragung-CNC")
 const BASE = new URL(self.registration.scope).pathname.replace(/\/$/, "");
 const ROOT = BASE + "/";
@@ -63,7 +63,7 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
   const path = url.pathname.startsWith(BASE) ? url.pathname.slice(BASE.length) : url.pathname;
-  if (path.startsWith("/api/")) return;
+  if (path.startsWith("/api/") || path === "/version.json") return;
   if (request.mode === "navigate") return event.respondWith(networkFirst(request));
   if (path.startsWith("/_next/static/")) return event.respondWith(cacheFirst(request));
   if (path.startsWith("/_next/")) return;
