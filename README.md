@@ -355,9 +355,8 @@ Im Ordner [`pruefprotokoll/`](pruefprotokoll/README.md) liegt eine eigenständig
 für PC und Smartphone. Sie macht aus einem Foto einer technischen Zeichnung ein druckbares
 Prüfprotokoll: Blatt entzerren, Schriftfeld und Maße per KI auslesen, Messmittel vorschlagen.
 Nicht lesbare Werte erscheinen als „Nicht erkannt“. Einrichtung und Bedienung stehen in der
-[README der App](pruefprotokoll/README.md). Eine fertige Windows-Version (`Pruefprotokoll.exe`)
-und den Projektordner als ZIP gibt es unter
-[Releases](https://github.com/danielsauerwald/Daten-bertragung-CNC/releases/tag/pruefprotokoll-v0.1.0).
+[README der App](pruefprotokoll/README.md). Wie man die fertige Windows-Version
+(`Pruefprotokoll.exe`) und den Projektordner als ZIP herunterlädt, steht dort unter „Download“.
 
 ## Für Entwickler
 

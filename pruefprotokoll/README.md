@@ -9,18 +9,20 @@ des Geräts. Den Server braucht man nur, wenn der Gemini-Schlüssel dort hinterl
 
 ## Download
 
-**Fertige Windows-Version und Projektordner:**
-[Release pruefprotokoll-v0.1.0](https://github.com/danielsauerwald/Daten-bertragung-CNC/releases/tag/pruefprotokoll-v0.1.0)
-(neuere Versionen unter [Releases](https://github.com/danielsauerwald/Daten-bertragung-CNC/releases))
-
 | Datei | Wofür |
 | --- | --- |
 | `Pruefprotokoll.exe` | Desktop-Version für Windows: doppelklicken, die App öffnet sich im Browser |
 | `Pruefprotokoll-Projekt.zip` | kompletter Projektordner (Quelltext) |
 | `Pruefprotokoll-Web.zip` | fertige Web-Dateien für einen eigenen HTTPS-Webserver (Smartphone, Installieren) |
 
-Jeder Stand wird außerdem unter *Actions → Prüfprotokoll-App (PWA)* als Artefakt
-„Pruefprotokoll-Windows“ gebaut (Download dort nur mit GitHub-Anmeldung).
+- **Sofort:** GitHub → *Actions* → *Prüfprotokoll-App (PWA)* → letzter grüner Lauf → unten bei
+  *Artifacts* „Pruefprotokoll-Windows“. Das ZIP enthält alle drei Dateien. Der Download geht nur mit
+  GitHub-Anmeldung, und das Artefakt wird nach 90 Tagen gelöscht.
+- **Dauerhafter Link (Release):** GitHub → *Releases* → *Draft a new release* → bei *Choose a tag*
+  einen neuen Tag `pruefprotokoll-v0.1.0` eintippen → als *Target* den Branch mit der App wählen →
+  *Publish release*. GitHub Actions baut dann die EXE und hängt sie nach etwa 5–10 Minuten
+  zusammen mit den beiden ZIPs an das Release an. Direkter Link danach:
+  `https://github.com/danielsauerwald/Daten-bertragung-CNC/releases/download/pruefprotokoll-v0.1.0/Pruefprotokoll.exe`
 
 ## Ablauf
 
