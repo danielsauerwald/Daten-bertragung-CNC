@@ -5,7 +5,7 @@ import { MEASURING_RULES } from "@/lib/measuringRules";
 import { instrumentName } from "@/lib/instruments";
 import type { AppSettings, ProviderChoice } from "@/lib/storage";
 import type { Instrument } from "@/lib/types";
-import { fetchModels, PROVIDER_LABELS, resolveProvider, type ServerStatus } from "@/lib/vision/client";
+import { fetchModels, PROVIDER_LABELS, resolveProvider, SERVERLESS, type ServerStatus } from "@/lib/vision/client";
 import { SUGGESTED_MODELS } from "@/lib/vision/gemini";
 import { Dialog } from "./Dialog";
 
@@ -98,7 +98,9 @@ export function SettingsDialog(props: Props) {
             Aktiv: <b>{PROVIDER_LABELS[effective]}</b>
             <br />
             <span className="text-slate-600">
-              Server: {status.reachable ? (status.configured ? "Gemini-Schlüssel hinterlegt" : "kein Schlüssel hinterlegt") : "nicht erreichbar (offline)"}
+              {SERVERLESS
+                ? "Desktop-Version ohne Server – für die KI-Auswertung eigenen Schlüssel eintragen."
+                : `Server: ${status.reachable ? (status.configured ? "Gemini-Schlüssel hinterlegt" : "kein Schlüssel hinterlegt") : "nicht erreichbar (offline)"}`}
             </span>
           </p>
 

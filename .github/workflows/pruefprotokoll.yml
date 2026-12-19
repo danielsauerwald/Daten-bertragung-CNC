@@ -3,6 +3,7 @@ name: Prüfprotokoll-App (PWA)
 on:
   push:
     branches: ["**"]
+    tags: ["pruefprotokoll-v*"]
     paths:
       - "pruefprotokoll/**"
       - ".github/workflows/pruefprotokoll.yml"
@@ -34,3 +35,83 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      - name: Statischer Export + Selbsttest des Desktop-Starters
+        run: |
+          npm run build:static
+          python3 desktop/pruefprotokoll_desktop.py --selftest
+
+  windows-exe:
+    name: Desktop-EXE bauen (Windows)
+    needs: check
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: pruefprotokoll/package-lock.json
+      - name: App als statische Dateien bauen
+        working-directory: pruefprotokoll
+        run: |
+          npm ci
+          npm run build:static
+      # wie beim CNC-Programm: Python 3.8, 32 Bit – läuft auch unter Windows 7
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.8"
+          architecture: x86
+      - name: PyInstaller
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pyinstaller==5.13.2
+      - name: EXE bauen
+        working-directory: pruefprotokoll
+        run: >
+          python -m PyInstaller --noconfirm --clean --onefile --windowed
+          --name Pruefprotokoll --icon desktop\app.ico
+          --add-data "out;web" --add-data "desktop\app.ico;."
+          desktop\pruefprotokoll_desktop.py
+      - name: Selbsttest der EXE
+        shell: pwsh
+        working-directory: pruefprotokoll
+        run: |
+          $p = Start-Process -FilePath "dist\Pruefprotokoll.exe" -ArgumentList "--selftest" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Selbsttest fehlgeschlagen (Exit-Code $($p.ExitCode))" }
+          Get-Item dist\Pruefprotokoll.exe | Format-List Name, Length
+      - name: Download-Pakete zusammenstellen
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force release | Out-Null
+          Copy-Item pruefprotokoll\dist\Pruefprotokoll.exe release\
+          git archive --format=zip --prefix=pruefprotokoll/ -o release\Pruefprotokoll-Projekt.zip HEAD:pruefprotokoll
+          Compress-Archive -Path pruefprotokoll\out\* -DestinationPath release\Pruefprotokoll-Web.zip
+          Get-ChildItem release | Format-Table Name, Length
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Pruefprotokoll-Windows
+          path: release/
+      - name: Release anlegen (nur bei Versions-Tag pruefprotokoll-v*)
+        if: startsWith(github.ref, 'refs/tags/pruefprotokoll-v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Prüfprotokoll ${{ github.ref_name }}
+          make_latest: false
+          files: release/*
+          body: |
+            **Prüfprotokoll aus Zeichnungsfoto – Download**
+
+            - **Pruefprotokoll.exe** – Desktop-Version für Windows. Herunterladen, doppelklicken, fertig:
+              Die App öffnet sich im Browser (http://127.0.0.1:47250). Keine Installation, kein Node.js nötig.
+              Das kleine Fenster „Prüfprotokoll läuft“ offen lassen, solange Sie arbeiten.
+              Meldet Windows „Der Computer wurde durch Windows geschützt“: „Weitere Informationen“ → „Trotzdem ausführen“
+              (die EXE ist nicht signiert).
+            - **Pruefprotokoll-Projekt.zip** – kompletter Projektordner (Quelltext) zum Weiterentwickeln.
+            - **Pruefprotokoll-Web.zip** – fertige Web-Dateien zum Hochladen auf einen eigenen HTTPS-Webserver
+              (dann auch am Smartphone nutzbar und als App installierbar).
+
+            Ohne Schlüssel läuft der Demo-Modus. Für die KI-Auswertung unter ⚙ Einstellungen einen eigenen
+            Gemini-API-Schlüssel eintragen (für vertrauliche Zeichnungen aus einem Projekt mit Abrechnung).
+            Protokolle, Einstellungen und Verlauf bleiben im Browser dieses PCs.

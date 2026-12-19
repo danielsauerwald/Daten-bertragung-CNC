@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "Prüfprotokoll aus Zeichnung",
   description: "Fotos technischer Zeichnungen per KI in ein druckbares Prüfprotokoll umwandeln.",
   applicationName: "Prüfprotokoll",
+  manifest: "/manifest.webmanifest",
   appleWebApp: { capable: true, title: "Prüfprotokoll", statusBarStyle: "black-translucent" },
   icons: {
     icon: [{ url: "/icons/icon.svg", type: "image/svg+xml" }, { url: "/icons/icon-192.png", sizes: "192x192" }],

@@ -7,6 +7,21 @@ Prüfprotokoll mit vorgeschlagenem Messmittel je Merkmal.
 Alles läuft im Browser. Protokolle, Verlauf und eigene Messmittel liegen im `localStorage`
 des Geräts. Den Server braucht man nur, wenn der Gemini-Schlüssel dort hinterlegt wird.
 
+## Download
+
+**Fertige Windows-Version und Projektordner:**
+[Release pruefprotokoll-v0.1.0](https://github.com/danielsauerwald/Daten-bertragung-CNC/releases/tag/pruefprotokoll-v0.1.0)
+(neuere Versionen unter [Releases](https://github.com/danielsauerwald/Daten-bertragung-CNC/releases))
+
+| Datei | Wofür |
+| --- | --- |
+| `Pruefprotokoll.exe` | Desktop-Version für Windows: doppelklicken, die App öffnet sich im Browser |
+| `Pruefprotokoll-Projekt.zip` | kompletter Projektordner (Quelltext) |
+| `Pruefprotokoll-Web.zip` | fertige Web-Dateien für einen eigenen HTTPS-Webserver (Smartphone, Installieren) |
+
+Jeder Stand wird außerdem unter *Actions → Prüfprotokoll-App (PWA)* als Artefakt
+„Pruefprotokoll-Windows“ gebaut (Download dort nur mit GitHub-Anmeldung).
+
 ## Ablauf
 
 1. **Foto**: Kamera (`capture="environment"`) am Handy, Datei/Drag & Drop/Strg+V am PC.
@@ -75,6 +90,38 @@ gelegentlich. In den Einstellungen holt „Liste laden“ die aktuell verfügbar
 - Der Service Worker (`public/sw.js`) ist nur im Produktionsbetrieb aktiv. Die Oberfläche läuft dann
   auch offline. Für die KI-Auswertung braucht man Netz, der Demo-Modus geht auch ohne.
 
+## Desktop-Version (Windows-EXE)
+
+`Pruefprotokoll.exe` enthält die komplette App als statische Webseite und einen kleinen
+Webserver nur für diesen PC. Nach dem Doppelklick öffnet sich der Standardbrowser mit
+`http://127.0.0.1:47250`. Ein kleines Fenster zeigt, dass die App läuft, und „Beenden“
+schließt sie. Ein zweiter Doppelklick öffnet nur wieder den Browser.
+
+- Keine Installation, kein Node.js, keine Administratorrechte. Die EXE läuft ab Windows 7. Als
+  Browser braucht man Chrome/Edge oder Firefox ab Version 111 (unter Windows 7: Firefox 115 ESR).
+- Protokolle, Verlauf, Einstellungen und der eigene API-Schlüssel liegen im Browser dieses PCs.
+  Die Adresse bleibt immer gleich, damit sie erhalten bleiben.
+- KI-Auswertung: Unter ⚙ Einstellungen einen eigenen Gemini-Schlüssel eintragen. Die Bilder gehen dann
+  direkt vom Browser an Google. Ohne Schlüssel läuft der Demo-Modus. Server-Schlüssel und
+  `/api` gibt es in der Desktop-Version nicht.
+- Die EXE ist nicht signiert. Meldet Windows „Der Computer wurde durch Windows geschützt“:
+  „Weitere Informationen“ → „Trotzdem ausführen“.
+- Am Smartphone hilft die EXE nicht. Dafür die Web-Dateien auf einem HTTPS-Webserver bereitstellen
+  (siehe oben).
+
+Selbst bauen (Windows, Python 3.8+ mit PyInstaller):
+
+```bash
+npm run build:static                       # statischer Export nach out/
+python desktop/pruefprotokoll_desktop.py   # ohne EXE testen (Fenster + Browser)
+python -m PyInstaller --onefile --windowed --name Pruefprotokoll --icon desktop/app.ico ^
+  --add-data "out;web" --add-data "desktop/app.ico;." desktop/pruefprotokoll_desktop.py
+```
+
+`npm run build:static` erzeugt reine HTML/JS-Dateien in `out/`. Diese laufen auf jedem
+Webserver, z. B. GitHub Pages, Netlify oder IIS. Der Selbsttest
+`python desktop/pruefprotokoll_desktop.py --selftest` prüft Startseite, Skripte und Manifest.
+
 ## Anpassen
 
 ### Messmittel-Regelwerk – `src/lib/measuringRules.ts`
@@ -139,7 +186,8 @@ src/
     export.ts          CSV (Excel, Semikolon) und JSON
     storage.ts         Einstellungen, Verlauf, eigene Messmittel (localStorage)
 public/                Icons, Service Worker, Musterzeichnung (frei erfunden)
-scripts/               Icon-Erzeugung (Playwright)
+desktop/               Starter für die Windows-EXE (Python, Webserver nur für diesen PC)
+scripts/               statischer Export, Icon-Erzeugung
 ```
 
 ## Entwicklung
@@ -147,11 +195,13 @@ scripts/               Icon-Erzeugung (Playwright)
 ```bash
 npm run check        # ESLint + TypeScript + Unit-Tests (Vitest)
 npm test             # nur Tests
-npm run build
+npm run build        # Server-Version (next start)
+npm run build:static # statische Dateien in out/ (Desktop-EXE, einfacher Webserver)
 ```
 
-GitHub Actions (`.github/workflows/pruefprotokoll.yml`) führt Lint, Typprüfung, Tests und Build
-bei jeder Änderung unter `pruefprotokoll/` aus.
+GitHub Actions (`.github/workflows/pruefprotokoll.yml`) führt bei jeder Änderung unter
+`pruefprotokoll/` Lint, Typprüfung, Tests und Build aus und baut die Windows-EXE samt Selbsttest.
+Ein Tag `pruefprotokoll-v*` (z. B. `pruefprotokoll-v0.2.0`) veröffentlicht EXE und ZIPs als Release.
 
 > **Hinweis:** Die KI liest Zeichnungen gut, aber nicht fehlerfrei. Das Protokoll ist ein Entwurf.
 > Merkmale und Toleranzen vor der Prüfung immer mit der Zeichnung abgleichen.
